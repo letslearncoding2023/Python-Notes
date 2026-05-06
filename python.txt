@@ -236,32 +236,287 @@ if username == "admin" and password == "123":
 
 
 
-
-
-
-
-
-
 4. Input & Output
 
-Taking User Input
-Print Formatting
-f-strings
-Escape Sequences
+1. Taking User Input
+In Python, we use the built-in function:
+input()
+Example:
+name = input("Enter your name: ")
+print(name)
+By default, input() takes data as a string
+Taking Integer Input
+age = int(input("Enter your age: "))
+print(age)
+Taking Float Input
+price = float(input("Enter price: "))
+print(price)
+Multiple Inputs in One Line
+a, b = input("Enter two numbers: ").split()
+print(a, b)
+With type conversion:
+a, b = map(int, input("Enter two numbers: ").split())
+print(a + b)
+2. Print Formatting
+Python provides multiple ways to format output.
+Basic Print
+print("Hello World")
+Printing Multiple Values
+name = "Vimlesh"
+age = 25
+print(name, age)
+Using sep (separator)
+print("Python", "Java", "C++", sep=" | ")
+Output:
+Python | Java | C++
+Using end
+print("Hello", end=" ")
+print("World")
+Output:
+Hello World
+3. f-strings (Formatted Strings)
+Introduced in Python 3.6 — best and modern way.
+Syntax:
+f"your text {variable}"
+Example:
+name = "Vimlesh"
+age = 25
+
+print(f"My name is {name} and I am {age} years old")
+Expressions inside f-string
+a = 10
+b = 5
+
+print(f"Sum is {a + b}")
+Formatting Numbers
+pi = 3.14159
+print(f"Value of pi: {pi:.2f}")
+Output:
+Value of pi: 3.14
+4. Escape Sequences
+Escape sequences are special characters used inside strings.
+Common Escape Sequences:
+Escape	Meaning
+\n	New line
+\t	Tab space
+\\	Backslash
+\'	Single quote
+\"	Double quote
+Example:
+print("Hello\nWorld")
+Output:
+Hello
+World
+Tab Example
+print("Name\tAge")
+print("Vimlesh\t25")
+Quotes Example
+print("He said \"Python is easy\"")
+Real-Life Combined Example
+name = input("Enter your name: ")
+age = int(input("Enter your age: "))
+
+print(f"\nHello {name}!")
+print(f"You are {age} years old.\n")
+
+print("Welcome\tto\tLetsLearnCoding ")
+
+
+
 
 5. Conditional Statements
 
-if
-if-else
-if-elif-else
-Nested Conditions
+1. if Statement
+Used to check a condition. If it's True, the block runs.
+Syntax:
+if condition:
+    # code
+Example:
+age = 18
 
- 6. Loops
+if age >= 18:
+    print("You are eligible to vote")
+2. if-else Statement
+Used when you want two outcomes.
+Syntax:
+if condition:
+    # True block
+else:
+    # False block
+Example:
+age = 16
 
-for loop
-while loop
-Nested Loops
-break, continue, pass
+if age >= 18:
+    print("Eligible")
+else:
+    print("Not Eligible")
+3. if-elif-else Statement
+Used when you have multiple conditions.
+Syntax:
+if condition1:
+    # code
+elif condition2:
+    # code
+else:
+    # code
+Example:
+marks = 75
+
+if marks >= 90:
+    print("Grade A")
+elif marks >= 70:
+    print("Grade B")
+elif marks >= 50:
+    print("Grade C")
+else:
+    print("Fail")
+4. Nested Conditions
+An if inside another if.
+Example:
+age = 20
+citizen = True
+
+if age >= 18:
+    if citizen:
+        print("You can vote")
+    else:
+        print("Not a citizen")
+else:
+    print("Underage")
+Real-Life Combined Example
+username = input("Enter username: ")
+password = input("Enter password: ")
+
+if username == "admin":
+    if password == "1234":
+        print("Login Successful")
+    else:
+        print("Wrong Password")
+else:
+    print("User not found")
+Another Practical Example (ATM System)
+balance = 5000
+withdraw = int(input("Enter amount: "))
+
+if withdraw <= balance:
+    if withdraw % 100 == 0:
+        print("Transaction Successful")
+    else:
+        print("Enter amount in multiples of 100")
+else:
+    print("Insufficient Balance")
+Quick Comparison
+Type	Use Case
+if	Single condition
+if-else	Two outcomes
+if-elif-else	Multiple choices
+Nested if	Complex logic
+
+
+6. Loops
+
+1. for Loop
+Used when you know how many times you want to run a loop.
+Syntax:
+for variable in sequence:
+    # code
+Example:
+for i in range(5):
+    print(i)
+Output:
+0 1 2 3 4
+Loop with List
+fruits = ["apple", "banana", "mango"]
+
+for fruit in fruits:
+    print(fruit)
+Loop with String
+for ch in "Python":
+    print(ch)
+2. while Loop
+Used when the loop runs based on a condition.
+Syntax:
+while condition:
+    # code
+Example:
+i = 1
+
+while i <= 5:
+    print(i)
+    i += 1
+Infinite Loop Example (be careful)
+while True:
+    print("Running...")
+3. Nested Loops
+A loop inside another loop.
+Example:
+for i in range(3):
+    for j in range(3):
+        print(i, j)
+Pattern Example:
+for i in range(5):
+    for j in range(i):
+        print("*", end=" ")
+    print()
+Output:
+*
+* *
+* * *
+* * * *
+4. break, continue, pass
+break → Stop the loop completely
+for i in range(10):
+    if i == 5:
+        break
+    print(i)
+Output:
+0 1 2 3 4
+continue → Skip current iteration
+for i in range(5):
+    if i == 2:
+        continue
+    print(i)
+Output:
+0 1 3 4
+pass → Do nothing (placeholder)
+for i in range(5):
+    if i == 3:
+        pass
+    print(i)
+Output:
+0 1 2 3 4
+Real-Life Example (Password Attempts)
+correct_password = "1234"
+
+for attempt in range(3):
+    password = input("Enter password: ")
+
+    if password == correct_password:
+        print("Access Granted")
+        break
+    else:
+        print("Wrong Password")
+else:
+    print("Account Blocked")
+Another Example (Even Numbers Only)
+for i in range(10):
+    if i % 2 != 0:
+        continue
+    print(i)
+Quick Comparison
+Loop Type	Use Case
+for	Fixed iterations
+while	Condition-based
+Nested	Patterns, grids
+break	Exit loop
+continue	Skip iteration
+pass	Placeholder
+
+
+
+
+
+
 
 7. Data Structures
 
