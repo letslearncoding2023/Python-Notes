@@ -520,29 +520,231 @@ pass	Placeholder
 
 7. Data Structures
 
-Lists
-
+Python Data Structures with Real-Life Examples
+1. Lists in Python
+A List is an ordered, changeable collection that allows duplicate values.
+students = ["Rahul", "Aman", "Priya", "Rahul"]
+print(students)
+Output:
+['Rahul', 'Aman', 'Priya', 'Rahul']
 List Operations
+Accessing Elements
+fruits = ["Apple", "Banana", "Mango"]
+
+print(fruits[0])   # Apple
+print(fruits[1])   # Banana
+Updating List
+fruits[1] = "Orange"
+
+print(fruits)
+Output:
+['Apple', 'Orange', 'Mango']
+Adding Elements
+fruits.append("Grapes")
+
+print(fruits)
+Removing Elements
+fruits.remove("Apple")
+
+print(fruits)
 List Methods
+Method	Description
+append()	Add element
+insert()	Add at specific index
+remove()	Remove element
+pop()	Remove using index
+sort()	Sort list
+reverse()	Reverse list
+count()	Count occurrences
+Example
+numbers = [5, 2, 8, 1]
+
+numbers.sort()
+print(numbers)
+
+numbers.reverse()
+print(numbers)
+Output:
+[1, 2, 5, 8]
+[8, 5, 2, 1]
 List Comprehension
+Short way to create lists.
+Example 1
+square = [x*x for x in range(1, 6)]
 
-Tuples
+print(square)
+Output:
+[1, 4, 9, 16, 25]
+Example 2 (Even Numbers)
+even = [x for x in range(1, 21) if x % 2 == 0]
 
+print(even)
+Real-Life Example of List
+shopping_cart = ["Milk", "Bread", "Butter"]
+
+shopping_cart.append("Eggs")
+
+print(shopping_cart)
+2. Tuples in Python
+A Tuple is ordered but immutable (cannot change).
+colors = ("Red", "Green", "Blue")
+
+print(colors)
 Tuple Operations
-Immutability
+Accessing Tuple Elements
+print(colors[0])
+print(colors[-1])
+Tuple Length
+print(len(colors))
+Tuple Concatenation
+tuple1 = (1, 2)
+tuple2 = (3, 4)
 
-Sets
+result = tuple1 + tuple2
 
+print(result)
+Immutability of Tuple
+Tuple values cannot be changed.
+data = (10, 20, 30)
+
+# data[0] = 100   ❌ Error
+Real-Life Example of Tuple
+Coordinates in Google Maps never change format.
+location = (28.7041, 77.1025)
+
+print(location)
+3. Sets in Python
+A Set is unordered and does not allow duplicate values.
+numbers = {1, 2, 3, 4, 4, 5}
+
+print(numbers)
+Output:
+{1, 2, 3, 4, 5}
 Set Operations
+Union
+a = {1, 2, 3}
+b = {3, 4, 5}
+
+print(a | b)
+Output:
+{1, 2, 3, 4, 5}
+Intersection
+print(a & b)
+Output:
+{3}
+Difference
+print(a - b)
+Output:
+{1, 2}
 Set Methods
+Method	Description
+add()	Add element
+remove()	Remove element
+discard()	Remove safely
+clear()	Remove all
+union()	Combine sets
+intersection()	Common elements
+Example
+skills = {"Python", "Java"}
 
-Dictionaries
+skills.add("MERN")
 
+print(skills)
+Real-Life Example of Set
+Unique student IDs.
+student_ids = {101, 102, 103, 101}
+
+print(student_ids)
+Output:
+{101, 102, 103}
+4. Dictionaries in Python
+A Dictionary stores data in key-value pairs.
+student = {
+    "name": "Rahul",
+    "age": 22,
+    "course": "Python"
+}
+
+print(student)
 Key-Value Pairs
+Key	Value
+name	Rahul
+age	22
+course	Python
+Access Values
+print(student["name"])
+print(student["course"])
+Update Values
+student["age"] = 25
+
+print(student)
 Dictionary Methods
+Method	Description
+keys()	Show keys
+values()	Show values
+items()	Show key-value pairs
+get()	Get value safely
+update()	Update dictionary
+pop()	Remove key
+Example
+employee = {
+    "id": 101,
+    "name": "Aman"
+}
+
+print(employee.keys())
+print(employee.values())
 Nested Dictionaries
+Dictionary inside another dictionary.
+Example
+students = {
+    "student1": {
+        "name": "Rahul",
+        "age": 22,
+        "course": "Python"
+    },
+
+    "student2": {
+        "name": "Priya",
+        "age": 21,
+        "course": "MERN"
+    }
+}
+
+print(students)
+Access Nested Dictionary
+print(students["student1"]["name"])
+print(students["student2"]["course"])
+Output:
+Rahul
+MERN
+Real-Life Example of Nested Dictionary
+company = {
+    "employee1": {
+        "name": "Aman",
+        "department": "AI/ML",
+        "salary": 50000
+    },
+
+    "employee2": {
+        "name": "Neha",
+        "department": "Cyber Security",
+        "salary": 60000
+    }
+}
+
+print(company["employee1"]["department"])
+Summary Table
+Data Type	Ordered	Changeable	Duplicates
+List	true	true	true
+Tuple	true	false	true
+Set	false	true	false
+Dictionary	true	true	false
+
+
 
 8. Functions
+
 
 Function Definition
 Parameters & Arguments
