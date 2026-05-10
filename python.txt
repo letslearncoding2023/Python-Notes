@@ -745,14 +745,156 @@ Dictionary	true	true	false
 
 8. Functions
 
+Python Functions – Complete Notes with Real-Life Examples
+1. Function Definition
+A function is a reusable block of code that performs a specific task.
+Syntax
+def function_name():
+    # code
+Example
+def greet():
+    print("Welcome to LetsLearnCoding")
 
-Function Definition
-Parameters & Arguments
-Return Statement
-Default Arguments
-Keyword Arguments
-Lambda Functions
-Recursion
+greet()
+Output
+Welcome to LetsLearnCoding
+Real-Life Example
+Like a washing machine:
+•	You press a button
+•	Machine performs a task
+•	Same process can be reused again and again
+2. Parameters & Arguments
+Parameters
+Variables written inside function definition.
+Arguments
+Actual values passed to the function.
+Example
+def student(name):
+    print("Student Name:", name)
+
+student("Rahul")
+student("Aman")
+Output
+Student Name: Rahul
+Student Name: Aman
+Real-Life Example
+Food Delivery App:
+•	Customer name → Argument
+•	Function receives order details → Parameter
+3. Return Statement
+The return keyword sends a value back from the function.
+Example
+def add(a, b):
+    return a + b
+
+result = add(10, 20)
+
+print("Sum =", result)
+Output
+Sum = 30
+Real-Life Example
+ATM Machine:
+•	Input amount
+•	ATM returns balance
+4. Default Arguments
+Default values are assigned to parameters.
+Example
+def country(name="India"):
+    print("Country:", name)
+
+country()
+country("USA")
+Output
+Country: India
+Country: USA
+Real-Life Example
+Mobile Camera:
+•	Default mode = Photo
+•	You can change to Video manually
+5. Keyword Arguments
+Arguments passed using parameter names.
+Example
+def employee(name, salary):
+    print("Name:", name)
+    print("Salary:", salary)
+
+employee(salary=50000, name="Vikas")
+Output
+Name: Vikas
+Salary: 50000
+Real-Life Example
+Online Form:
+•	Name = Rahul
+•	Age = 22
+•	Order doesn’t matter because fields are named
+6. Lambda Functions
+Small anonymous functions written in one line.
+Syntax
+lambda arguments : expression
+Example
+square = lambda x: x * x
+
+print(square(5))
+Output
+25
+Multiple Parameters Example
+add = lambda a, b: a + b
+
+print(add(10, 20))
+Output
+30
+Real-Life Example
+Calculator shortcut:
+•	Quick operation
+•	No need for full function definition
+7. Recursion
+A function calling itself again and again is called recursion.
+Example – Factorial
+def factorial(n):
+    if n == 1:
+        return 1
+    else:
+        return n * factorial(n - 1)
+
+print(factorial(5))
+Output
+120
+How It Works
+f(n)=n\times f(n-1)
+factorial(5)
+= 5 × factorial(4)
+= 5 × 4 × factorial(3)
+= 5 × 4 × 3 × factorial(2)
+= 5 × 4 × 3 × 2 × factorial(1)
+= 120
+Real-Life Example
+Russian Dolls / Matryoshka Dolls:
+•	One doll contains another doll
+•	Same structure repeats
+Complete Combined Example
+def student_info(name, course="Python"):
+    return f"{name} is learning {course}"
+
+print(student_info("Rahul"))
+print(student_info("Aman", "MERN"))
+Output
+Rahul is learning Python
+Aman is learning MERN
+Summary Table
+Topic	Purpose
+Function	Reusable code block
+Parameters	Receive values
+Arguments	Pass values
+Return	Send result back
+Default Argument	Predefined value
+Keyword Argument	Named arguments
+Lambda	Short one-line function
+Recursion	Function calling itself
+
+
+
+
+
 
 9. Modules & Packages
 
